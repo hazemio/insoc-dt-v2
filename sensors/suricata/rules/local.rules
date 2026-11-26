@@ -1,0 +1,6 @@
+# Custom rules (SIDs 1000000+ are reserved for local use).
+# Adjust $HOME_NET / thresholds to the lab; tune after measuring false positives.
+
+alert tcp any any -> $HOME_NET any (msg:"INSOC possible TCP SYN port scan"; flags:S; threshold: type both, track by_src, count 100, seconds 10; classtype:attempted-recon; sid:1000001; rev:1;)
+
+alert tcp any any -> $HOME_NET 22 (msg:"INSOC possible SSH brute force"; flags:S; threshold: type both, track by_src, count 10, seconds 60; classtype:attempted-admin; sid:1000002; rev:1;)
