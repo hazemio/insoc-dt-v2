@@ -1,6 +1,6 @@
 # Replace placeholders with real GitHub usernames.
 # M1 Network | M2 Security | M3 AI/ML | M4 Software/SOC
-*                    @OWNER
+*                    @hazemio
 /network/            @MEMBER1_NETWORK
 /sensors/            @MEMBER2_SECURITY
 /ml/                 @MEMBER3_ML
