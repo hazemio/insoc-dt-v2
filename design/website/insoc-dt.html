@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INSOC-DT | Intelligent Network Security & Digital Twin SOC</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b1024;--bg2:#121936;--line:#26305c;--tx:#e8ecff;--mut:#9aa4d0;--safe:#4ee3c1;--threat:#ff5d73;--twin:#9a8cff;--warn:#ffb454;
+--h:'Sora','Segoe UI',sans-serif;--b:'IBM Plex Sans','Segoe UI',sans-serif;--m:'JetBrains Mono',Consolas,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.65 var(--b)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--safe);outline-offset:3px}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(11,16,36,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font:800 18px var(--h);letter-spacing:.02em}.logo b{color:var(--safe)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--mut);overflow-x:auto}
+nav ul a:hover{color:var(--tx)}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 14px var(--h);padding:12px 20px;border-radius:8px;background:var(--safe);color:#04201a}
+.btn.g{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+section{padding:84px 0}
+h1,h2,h3{font-family:var(--h);margin:0;line-height:1.12}
+h1{font-size:clamp(34px,5.4vw,60px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 14px;color:var(--mut);max-width:62ch}
+.hero{padding:64px 0 80px;background:radial-gradient(900px 400px at 85% 0,#2a2466 0,transparent 70%)}
+.hero .g2{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:center}
+.hero p{font-size:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.con{background:#070b1a;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.con .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font:500 12px var(--m);color:var(--mut)}
+.st{padding:3px 10px;border-radius:99px;font-weight:500;background:#12302b;color:var(--safe)}
+.st.t{background:#3a1822;color:var(--threat)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.chip{font:500 11px var(--m);padding:4px 9px;border-radius:6px;border:1px solid var(--line);color:var(--mut);transition:.25s}
+.chip.on{background:var(--safe);color:#04201a;border-color:var(--safe)}
+.chip.on.t{background:var(--threat);border-color:var(--threat);color:#2b0610}
+.log{height:190px;overflow:auto;padding:12px 14px;font:400 12.5px/1.7 var(--m);color:#b9c3f0}
+.log .e{color:var(--threat)}.log .k{color:var(--safe)}.log .v{color:var(--twin)}
+.meter{padding:12px 14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;font:500 12px var(--m);color:var(--mut)}
+.track{flex:1;height:8px;border-radius:9px;background:#1b2347;overflow:hidden}
+.fill{height:100%;width:2%;background:linear-gradient(90deg,var(--safe),var(--warn),var(--threat));background-size:500% 100%;transition:width .6s}
+.sc{min-width:34px;text-align:right;color:var(--tx)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px}
+.alt{background:#0e1430;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.flow{display:flex;flex-wrap:wrap;gap:0;margin-top:26px}
+.flow div{flex:1 1 110px;padding:14px 12px;border:1px solid var(--line);border-left-width:0;font:700 13px var(--h);text-align:center;background:var(--bg2)}
+.flow div:first-child{border-left-width:1px;border-radius:10px 0 0 10px}.flow div:last-child{border-radius:0 10px 10px 0}
+.flow small{display:block;font:400 11px var(--b);color:var(--mut);margin-top:2px}
+.flow .d{color:var(--twin)}.flow .r{color:var(--safe)}
+svg{width:100%;height:auto;display:block}
+.nd rect{fill:var(--bg2);stroke:var(--line);stroke-width:1.4;transition:.3s}
+.nd text{fill:var(--tx);font:500 12px var(--m);text-anchor:middle}
+.nd.bad rect{stroke:var(--threat);fill:#2b1220}.nd.alt2 rect{stroke:var(--twin)}.nd.ok rect{stroke:var(--safe)}
+.lk{stroke:var(--line);stroke-width:2;fill:none;transition:.3s}
+.lk.bad{stroke:var(--threat);stroke-dasharray:5 5}.lk.on{stroke:var(--twin)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.seg button{font:500 13px var(--b);padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--twin);background:#241f4d}
+.out{font-size:14px;color:var(--tx);min-height:96px}
+.out li{margin-bottom:4px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font:700 13px var(--h);color:var(--mut)}
+tr.cur td{background:#18214a;color:var(--tx)}
+input[type=range]{width:100%;accent-color:var(--safe)}
+.big{font:800 46px var(--h)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg2)}
+.card p{font-size:14.5px;margin:0}
+.bar2{height:6px;border-radius:6px;background:#1b2347;margin-top:10px}.bar2 i{display:block;height:100%;border-radius:6px;background:var(--safe)}
+.tl{list-style:none;margin:28px 0 0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 18px 26px;color:var(--mut)}
+.tl li:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--safe)}
+.tl b{color:var(--tx);font-family:var(--h)}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:820px){.hero .g2,.two,.grid3,.grid4{grid-template-columns:1fr}nav ul{display:none}section{padding:60px 0}.flow div{border-left-width:1px;border-radius:0!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="#top">INSOC<b>-DT</b></a>
+<ul><li><a href="#how">How it works</a></li><li><a href="#twin">Digital Twin</a></li><li><a href="#risk">Risk & response</a></li><li><a href="#ml">Detection</a></li><li><a href="#demo">Final demo</a></li></ul>
+<a class="btn" href="#top">Run live demo</a></div></nav>
+
+<header class="hero" id="top"><div class="w g2">
+<div>
+<h1>A SOC that responds before the admin wakes up.</h1>
+<p>INSOC-DT detects intrusions, scores the risk, blocks the attacker automatically, and uses a network digital twin to test changes before they break production.</p>
+<div class="row"><button class="btn" id="run">Simulate a port scan</button><a class="btn g" href="#how">See the pipeline</a></div>
+</div>
+<div class="con" aria-live="polite">
+<div class="bar"><span>soc-console / VLAN 20 → VLAN 30</span><span class="st" id="st">Healthy</span></div>
+<div class="chips" id="chips"></div>
+<div class="log" id="log"><div class="k">[ok] 5 VLANs up, 2 sensors online, 0 active alerts</div><div>Press “Simulate a port scan” to watch the response.</div></div>
+<div class="meter"><span>Risk</span><div class="track"><div class="fill" id="fill"></div></div><span class="sc" id="sc">2</span></div>
+</div></div></header>
+
+<section id="how" class="alt"><div class="w">
+<h2>From alert-only to automatic containment</h2>
+<p>Traditional tools stop at the alert and wait for an administrator. INSOC-DT carries the work through to verified containment.</p>
+<div class="flow" id="flow"></div>
+<div class="grid3">
+<div class="card"><h3>Network monitoring</h3><p>Suricata and Zeek sensors watch every VLAN and feed one event collector.</p></div>
+<div class="card"><h3>Rules plus ML</h3><p>Deterministic signatures catch known attacks. A second ML layer catches unusual behavior.</p></div>
+<div class="card"><h3>Safe automation</h3><p>Allowlists, thresholds, expirations, rollback and audit logs keep responses reversible.</p></div>
+</div></div></section>
+
+<section id="twin"><div class="w two">
+<div>
+<h2>Digital Twin: test the failure first</h2>
+<p>A software model of devices, links, VLANs, routes, ACLs and firewall rules. Pick a change and see which services it affects, which paths remain, and what to do about it.</p>
+<div class="seg" role="group" aria-label="What-if scenarios">
+<button aria-pressed="true" data-s="0">Healthy network</button><button aria-pressed="false" data-s="1">Core router fails</button><button aria-pressed="false" data-s="2">Disable server link</button></div>
+<div class="out" id="out"></div>
+</div>
+<div class="panel"><svg viewBox="0 0 440 330" role="img" aria-label="Network topology">
+<path class="lk on" id="l1" d="M220 52V92"/><path class="lk on" id="l2" d="M220 128L110 168"/><path class="lk" id="l3" d="M220 128L330 168" />
+<path class="lk on" id="l4" d="M110 204V244"/><path class="lk on" id="l5" d="M330 204V244"/><path class="lk" id="l6" d="M150 186H290"/>
+<g class="nd"><rect x="170" y="18" width="100" height="34" rx="8"/><text x="220" y="40">Firewall</text></g>
+<g class="nd" id="r1"><rect x="170" y="92" width="100" height="36" rx="8"/><text x="220" y="115">Core R1</text></g>
+<g class="nd" id="r2"><rect x="50" y="168" width="120" height="36" rx="8"/><text x="110" y="191">Backup R2</text></g>
+<g class="nd" id="sw"><rect x="270" y="168" width="120" height="36" rx="8"/><text x="330" y="191">Core switch</text></g>
+<g class="nd" id="v30"><rect x="40" y="244" width="140" height="42" rx="8"/><text x="110" y="262">VLAN 30</text><text x="110" y="278" style="fill:#9aa4d0">Servers 10.10.30.0/24</text></g>
+<g class="nd" id="v20"><rect x="260" y="244" width="140" height="42" rx="8"/><text x="330" y="262">VLAN 20</text><text x="330" y="278" style="fill:#9aa4d0">Users 10.10.20.0/24</text></g>
+</svg>
+<p style="font-size:13px;margin:12px 0 0">Also modeled: VLAN 10 Management, 40 Security, 50 Quarantine.</p></div>
+</div></section>
+
+<section id="risk" class="alt"><div class="w two">
+<div><h2>Risk score decides the action</h2>
+<p>Score is a function of severity, confidence, frequency and asset criticality. Drag the slider to see what the system does.</p>
+<div class="panel"><div class="big" id="rv">72</div><input type="range" min="0" max="100" value="72" id="rs" aria-label="Risk score"><p id="ra" style="margin:10px 0 0;color:var(--tx)"></p></div></div>
+<table><thead><tr><th>Score</th><th>Level</th><th>Action</th></tr></thead><tbody id="rt"></tbody></table>
+</div></section>
+
+<section id="ml"><div class="w">
+<h2>Two detection layers, one decision</h2>
+<p>Signatures find port scans, brute force and suspicious payloads. Behavioral checks flag unusual connection rates, traffic spikes and abnormal DNS. The ML layer adds a second opinion and never replaces the rules.</p>
+<div class="grid4">
+<div class="card"><h3>Random Forest</h3><p>Baseline model</p><div class="bar2"><i style="width:100%"></i></div></div>
+<div class="card"><h3>XGBoost</h3><p>Compared against baseline</p><div class="bar2"><i style="width:100%;background:var(--twin)"></i></div></div>
+<div class="card"><h3>Decision Tree</h3><p>Compared against baseline</p><div class="bar2"><i style="width:100%;background:var(--warn)"></i></div></div>
+<div class="card"><h3>Logistic Regression</h3><p>Compared against baseline</p><div class="bar2"><i style="width:100%;background:var(--threat)"></i></div></div>
+</div>
+<p style="margin-top:18px;font-size:14px">Features: flow duration, packets and bytes, ports, protocol, connection count, failed connections, DNS count. Metrics: accuracy, precision, recall, F1, confusion matrix, false positive rate.</p>
+</div></section>
+
+<section class="alt"><div class="w">
+<h2>SOC dashboard for three roles</h2>
+<div class="grid3">
+<div class="card"><h3>Admin</h3><p>Manages users, sensors, allowlists and response policies.</p></div>
+<div class="card"><h3>SOC Analyst</h3><p>Reviews alerts, top attacking IPs, attack timeline, incidents and response history.</p></div>
+<div class="card"><h3>Network Engineer</h3><p>Checks network health, blocked IPs, isolated hosts, sensor status and twin simulations.</p></div>
+</div>
+<p style="margin-top:22px">Each incident records ID, title, attack type, source and target, severity, risk score, evidence, response, status and notes, and follows Detection → Analysis → Containment → Eradication → Recovery → Closure.</p>
+</div></section>
+
+<section id="demo"><div class="w two">
+<div><h2>The final demo, in ten steps</h2><p>The lab runs on EVE-NG or GNS3 with virtual routers, switches, a firewall, endpoints and a Kali Linux attacker.</p>
+<h3 style="margin-top:26px">How we measure success</h3>
+<p>IDS detection and false positive rate. ML accuracy and inference time. Detection time, response time, containment and rollback success. Latency, packet loss, throughput. Twin prediction accuracy.</p></div>
+<ol class="tl">
+<li><b>Healthy network</b> shown on the dashboard</li><li><b>Controlled port scan</b> from the Kali attacker</li><li><b>Evidence</b> from Suricata and Zeek</li><li><b>Detection, ML class, correlation, risk score</b></li><li><b>Automated blocking</b> executes</li><li><b>Containment verified</b></li><li><b>Digital Twin</b> opens</li><li><b>Router failure</b> simulated</li><li><b>Impact analysis</b> and recommendations</li><li><b>Incident timeline</b> reviewed on the dashboard</li></ol>
+</div></section>
+
+<footer><div class="w">INSOC-DT · Graduation project · Intelligent Network Security & Digital Twin SOC</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const stages=[["Monitor",""],["Detect",""],["Analyze",""],["Correlate",""],["Risk Score",""],["Decide",""],["Respond",""],["Verify",""]];
+$("chips").innerHTML=stages.map((s,i)=>`<span class="chip" id="c${i}">${s[0]}</span>`).join("");
+$("flow").innerHTML=stages.map((s,i)=>`<div class="${i==6?'r':''}">${s[0]}</div>`).join("");
+const steps=[
+[0,2,"k","Sensors: baseline traffic normal on all VLANs"],
+[1,34,"e","Suricata: SYN scan 10.10.20.99 → 10.10.30.10, 1,024 ports in 6s"],
+[2,48,"v","ML classifier: PortScan (confidence 0.96)"],
+[3,63,"e","Zeek conn.log matches: 412 failed connections, same source"],
+[4,86,"e","Risk score 86 · Critical (asset: server VLAN)"],
+[5,86,"k","Policy: auto-response allowed, source not on allowlist"],
+[6,86,"k","Firewall rule added: block 10.10.20.99 (expires 1h, rollback ready)"],
+[7,12,"k","Verified: attacker traffic dropped. Incident INC-0042 opened"]];
+let busy=false;
+$("run").onclick=()=>{if(busy)return;busy=true;$("run").disabled=true;$("log").innerHTML="";document.querySelectorAll(".chip").forEach(c=>c.className="chip");
+steps.forEach((s,i)=>setTimeout(()=>{
+ const c=$("c"+s[0]);c.classList.add("on");if(s[2]=="e")c.classList.add("t");
+ $("fill").style.width=s[1]+"%";$("sc").textContent=s[1];
+ const st=$("st");const hot=i>=1&&i<7;st.textContent=hot?"Under attack":(i==7?"Contained":"Healthy");st.className="st"+(hot?" t":"");
+ $("log").insertAdjacentHTML("beforeend",`<div class="${s[2]}">[${String(i*2+1).padStart(2,"0")}s] ${s[3]}</div>`);$("log").scrollTop=1e4;
+ if(i==7){busy=false;$("run").disabled=false;$("run").textContent="Run it again"}
+},i*1100));};
+const sc=[
+{t:"<b>Healthy.</b> Traffic flows Firewall → R1 → switch → VLAN 20 and 30.",l:[],b:[],a:[]},
+{t:"<b>Core R1 down.</b> <ul><li>VLAN 30 loses the primary path</li><li>Traffic can reroute via Backup R2</li><li>Warning: R2 carries all load, expect higher latency</li></ul>Recommendation: schedule the change off-peak and verify OSPF costs on R2.",b:["r1"],a:["r2"],l:["l1"]},
+{t:"<b>Server link disabled.</b> <ul><li>VLAN 30 becomes unreachable from VLAN 20</li><li>No alternative path in the current model</li></ul>Recommendation: enable the cross link before maintenance, or move the window.",b:["v30"],a:[],l:["l4"]}];
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x==b));
+ const s=sc[b.dataset.s];$("out").innerHTML=s.t;
+ ["r1","r2","sw","v30","v20"].forEach(i=>$(i).setAttribute("class","nd"));
+ s.b.forEach(i=>$(i).classList.add("bad"));s.a.forEach(i=>$(i).classList.add("alt2"));
+ ["l1","l2","l3","l4","l5","l6"].forEach(i=>$(i).setAttribute("class","lk"+(["l1","l2","l4","l5"].includes(i)?" on":"")));
+ s.l.forEach(i=>$(i).setAttribute("class","lk bad"));
+ if(b.dataset.s==1){$("l6").setAttribute("class","lk on");$("l2").setAttribute("class","lk bad")}
+});
+$("out").innerHTML=sc[0].t;
+const lv=[[0,30,"Low","Log only"],[31,60,"Medium","Alert"],[61,80,"High","Alert + temporary block"],[81,100,"Critical","Automated response"]];
+$("rt").innerHTML=lv.map((l,i)=>`<tr id="r${i}"><td>${l[0]}–${l[1]}</td><td>${l[2]}</td><td>${l[3]}</td></tr>`).join("");
+const det={0:"Event is logged. No one is bothered.",1:"An alert goes to the SOC analyst.",2:"Alert sent and the source IP is blocked temporarily.",3:"Automatic response: block IP, firewall rule, isolate host, move to quarantine VLAN, open incident."};
+function upd(){const v=+$("rs").value;$("rv").textContent=v;const i=lv.findIndex(l=>v>=l[0]&&v<=l[1]);lv.forEach((_,j)=>$("r"+j).className=j==i?"cur":"");$("ra").textContent=det[i]}
+$("rs").oninput=upd;upd();
+</script>
+</body>
+</html>
